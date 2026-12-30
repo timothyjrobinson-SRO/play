@@ -320,7 +320,7 @@ const ST=[['new','New','#EA2088','#fdf0f6'],['planned','Planned','#0F1253','#e9e
 const CLOSED=['done','rejected','dup'];
 const SEV=[['breaking','Game-breaking','#d12c4a'],['annoying','Annoying','#e08a00'],['small','Small','#9aa0b2']];
 const stOf=k=>ST.find(s=>s[0]===k)||ST[0], sevOf=k=>SEV.find(s=>s[0]===k);
-const S={items:[],owner:false,version:'v0.265',digest:false,url:'',view:'cards',type:'bug',sev:'',pic:null,typeF:'all',q:'',sort:'new',mine:false,closed:false,
+const S={items:[],owner:false,version:'v0.266',digest:false,url:'',view:'cards',type:'bug',sev:'',pic:null,typeF:'all',q:'',sort:'new',mine:false,closed:false,
   sel:new Set(),open:null,lsort:{k:'id',up:false},copySt:['new','planned'],copyType:'all',copyCm:true,copyCtx:true};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

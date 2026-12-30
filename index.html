@@ -351,16 +351,15 @@ body.building:not(.testing) #hud,body.building:not(.testing) #swamp{display:none
 .sro-loader .lw.c{stroke-width:1.8;opacity:.3;animation-duration:2.9s}
 @keyframes lw{to{transform:translateX(-44px)}}
 @media (prefers-reduced-motion:reduce){.sro-loader .lw{animation:none}}
-/* the opening loader: the canoe paddling up the screen (drawn by tools/boot_svg.py) */
+/* the opening loader: your canoe paddling up the screen, drawn by the game's own canoe code (bootCanoe) */
 .cte-loader{display:grid;justify-items:center}
-.cte-loader svg{width:120px;height:152px}
-@media (prefers-reduced-motion:reduce){.cte-loader svg *{animation:none}}
+#bootCv{width:160px;height:200px}
 #boot{position:fixed;inset:0;z-index:50;background:#fff;transition:opacity .45s ease,visibility .45s;display:flex;align-items:flex-start;justify-content:center;padding-top:min(10vh,90px)}
 #boot.done{opacity:0;visibility:hidden}
 </style>
 </head>
 <body>
-<div id="boot"><div class="cte-loader" role="status" aria-label="Loading"><svg class="cte-boot" viewBox="-60 -76 120 152" aria-hidden="true"><defs><radialGradient id="bootFade"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="bootMask"><rect x="-60" y="-76" width="120" height="152" fill="url(#bootFade)"/></mask></defs><g mask="url(#bootMask)"><g stroke="#0F1253" stroke-opacity=".28" stroke-width="1.3" stroke-linecap="round"><line x1="30.3" y1="-90.3" x2="30.3" y2="-85.3"/><line x1="31.9" y1="-82.3" x2="31.9" y2="-77.3"/><line x1="25.9" y1="-83.1" x2="25.9" y2="-78.1"/><line x1="-50.9" y1="-101.4" x2="-50.9" y2="-96.4"/><line x1="47.9" y1="-94.0" x2="47.9" y2="-89.0"/><line x1="43.3" y1="-115.5" x2="43.3" y2="-110.5"/><line x1="-20.3" y1="-110.1" x2="-20.3" y2="-105.1"/><line x1="21.7" y1="-97.0" x2="21.7" y2="-92.0"/><line x1="30.3" y1="-50.3" x2="30.3" y2="-45.3"/><line x1="31.9" y1="-42.3" x2="31.9" y2="-37.3"/><line x1="25.9" y1="-43.1" x2="25.9" y2="-38.1"/><line x1="-50.9" y1="-61.4" x2="-50.9" y2="-56.4"/><line x1="47.9" y1="-54.0" x2="47.9" y2="-49.0"/><line x1="43.3" y1="-75.5" x2="43.3" y2="-70.5"/><line x1="-20.3" y1="-70.1" x2="-20.3" y2="-65.1"/><line x1="21.7" y1="-57.0" x2="21.7" y2="-52.0"/><line x1="30.3" y1="-10.3" x2="30.3" y2="-5.3"/><line x1="31.9" y1="-2.3" x2="31.9" y2="2.7"/><line x1="25.9" y1="-3.1" x2="25.9" y2="1.9"/><line x1="-50.9" y1="-21.4" x2="-50.9" y2="-16.4"/><line x1="47.9" y1="-14.0" x2="47.9" y2="-9.0"/><line x1="43.3" y1="-35.5" x2="43.3" y2="-30.5"/><line x1="-20.3" y1="-30.1" x2="-20.3" y2="-25.1"/><line x1="21.7" y1="-17.0" x2="21.7" y2="-12.0"/><line x1="30.3" y1="29.7" x2="30.3" y2="34.7"/><line x1="31.9" y1="37.7" x2="31.9" y2="42.7"/><line x1="25.9" y1="36.9" x2="25.9" y2="41.9"/><line x1="-50.9" y1="18.6" x2="-50.9" y2="23.6"/><line x1="47.9" y1="26.0" x2="47.9" y2="31.0"/><line x1="43.3" y1="4.5" x2="43.3" y2="9.5"/><line x1="-20.3" y1="9.9" x2="-20.3" y2="14.9"/><line x1="21.7" y1="23.0" x2="21.7" y2="28.0"/><line x1="30.3" y1="69.7" x2="30.3" y2="74.7"/><line x1="31.9" y1="77.7" x2="31.9" y2="82.7"/><line x1="25.9" y1="76.9" x2="25.9" y2="81.9"/><line x1="-50.9" y1="58.6" x2="-50.9" y2="63.6"/><line x1="47.9" y1="66.0" x2="47.9" y2="71.0"/><line x1="43.3" y1="44.5" x2="43.3" y2="49.5"/><line x1="-20.3" y1="49.9" x2="-20.3" y2="54.9"/><line x1="21.7" y1="63.0" x2="21.7" y2="68.0"/><line x1="30.3" y1="109.7" x2="30.3" y2="114.7"/><line x1="31.9" y1="117.7" x2="31.9" y2="122.7"/><line x1="25.9" y1="116.9" x2="25.9" y2="121.9"/><line x1="-50.9" y1="98.6" x2="-50.9" y2="103.6"/><line x1="47.9" y1="106.0" x2="47.9" y2="111.0"/><line x1="43.3" y1="84.5" x2="43.3" y2="89.5"/><line x1="-20.3" y1="89.9" x2="-20.3" y2="94.9"/><line x1="21.7" y1="103.0" x2="21.7" y2="108.0"/><animateTransform attributeName="transform" type="translate" values="0 0;0 40" dur=".8s" repeatCount="indefinite"/></g><g fill="none" stroke="#0F1253" stroke-width="1" stroke-linecap="round"><path d="M-7,46 L-22,78 M7,46 L22,78" stroke-opacity=".3" stroke-dasharray="5 5"><animate attributeName="stroke-dashoffset" values="10;0" dur=".6s" repeatCount="indefinite"/></path><path d="M-9,-38 q-5,6 -9,15 M9,-38 q5,6 9,15" stroke-opacity=".35"><animate attributeName="stroke-opacity" values=".15;.45;.15" dur="1.25s" repeatCount="indefinite"/></path></g></g><g transform="rotate(-90)"><g><animateTransform attributeName="transform" type="rotate" values="-2.5;2.5;-2.5" dur="2.5s" repeatCount="indefinite"/><path d="M50.0,0 C27.5,12.6 -27.5,12.6 -50.0,0 C-27.5,-12.6 27.5,-12.6 50.0,0Z" fill="#fff" stroke="#0F1253" stroke-width="2.2" stroke-linejoin="round"/><path d="M43.0,0 C23.7,8.8 -23.7,8.8 -43.0,0 C-23.7,-8.8 23.7,-8.8 43.0,0Z" fill="none" stroke="#0F1253" stroke-opacity=".45" stroke-width="1.1"/><path d="M44.5,0 Q38,-4.4 33,-5.4 Q32,0 33,5.4 Q38,4.4 44.5,0Z" fill="#EA2088"/><path d="M-44.5,0 Q-38,-4.4 -33,-5.4 Q-32,0 -33,5.4 Q-38,4.4 -44.5,0Z" fill="#0F1253"/><line x1="0" y1="-10.6" x2="0" y2="10.6" stroke="#0F1253" stroke-width="1.4"/><ellipse cx="-15.5" cy="-4.4" rx="3.7" ry="2.1" fill="#fff" stroke="#0F1253" stroke-width="1"/><ellipse cx="-15.5" cy="4.4" rx="3.7" ry="2.1" fill="#fff" stroke="#0F1253" stroke-width="1"/><line x1="-20" y1="1.5" x2="-13" y2="-20.5" stroke="#0F1253" stroke-width="1.5" stroke-linecap="round"><animate attributeName="x2" values="-13.0;-30.0;-31.0;-13.0" keyTimes="0;0.55;0.62;1" dur="1.25s" begin="-0.12s" repeatCount="indefinite"/><animate attributeName="y2" values="-20.5;-20.5;-19.0;-20.5" keyTimes="0;0.55;0.62;1" dur="1.25s" begin="-0.12s" repeatCount="indefinite"/></line><rect x="-1.9" y="-4.8" width="3.8" height="9.6" rx="1.7" fill="#fff" stroke="#0F1253" stroke-width="1.1" transform="translate(-13,-24.7)"><animateTransform attributeName="transform" type="translate" values="-13.0 -24.7;-30.0 -24.7;-31.0 -23.2;-13.0 -24.7" keyTimes="0;0.55;0.62;1" dur="1.25s" begin="-0.12s" repeatCount="indefinite"/><animate attributeName="fill-opacity" values="0.12;0.12;1;1" keyTimes="0;0.55;0.62;1" dur="1.25s" begin="-0.12s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="0.35;0.35;1;1" keyTimes="0;0.55;0.62;1" dur="1.25s" begin="-0.12s" repeatCount="indefinite"/></rect><ellipse cx="-12" cy="-15.5" rx="2.4" ry="1.6" fill="none" stroke="#0F1253" stroke-width=".7"><animate attributeName="cx" values="-12.0;-29.0;-30.0;-12.0" keyTimes="0;0.55;0.62;1" dur="1.25s" begin="-0.12s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="0.45;0.45;0;0" keyTimes="0;0.55;0.62;1" dur="1.25s" begin="-0.12s" repeatCount="indefinite"/></ellipse><line x1="-20" y1="-0.7000000000000002" x2="-20" y2="3.7" stroke="#0F1253" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="-24" cy="0" rx="5.4" ry="8" fill="#EA2088" stroke="#0F1253" stroke-width="1.3"/><line x1="-22" y1="4.2" x2="-20" y2="1.5" stroke="#0F1253" stroke-width="1.3" stroke-linecap="round"/><line x1="-22" y1="-4.2" x2="-16.1" y2="-10.6" stroke="#0F1253" stroke-width="1.3" stroke-linecap="round"><animate attributeName="x2" values="-16.1;-25.5;-26.0;-16.1" keyTimes="0;0.55;0.62;1" dur="1.25s" begin="-0.12s" repeatCount="indefinite"/><animate attributeName="y2" values="-10.6;-10.6;-9.8;-10.6" keyTimes="0;0.55;0.62;1" dur="1.25s" begin="-0.12s" repeatCount="indefinite"/></line><circle cx="-22.4" cy="0" r="4.1" fill="#fff" stroke="#0F1253" stroke-width="1.6"/><ellipse cx="26.5" cy="-4.4" rx="3.7" ry="2.1" fill="#fff" stroke="#0F1253" stroke-width="1"/><ellipse cx="26.5" cy="4.4" rx="3.7" ry="2.1" fill="#fff" stroke="#0F1253" stroke-width="1"/><line x1="22" y1="-1.5" x2="29" y2="20.5" stroke="#0F1253" stroke-width="1.5" stroke-linecap="round"><animate attributeName="x2" values="29.0;12.0;11.0;29.0" keyTimes="0;0.55;0.62;1" dur="1.25s" begin="-0.00s" repeatCount="indefinite"/><animate attributeName="y2" values="20.5;20.5;19.0;20.5" keyTimes="0;0.55;0.62;1" dur="1.25s" begin="-0.00s" repeatCount="indefinite"/></line><rect x="-1.9" y="-4.8" width="3.8" height="9.6" rx="1.7" fill="#fff" stroke="#0F1253" stroke-width="1.1" transform="translate(29,24.7)"><animateTransform attributeName="transform" type="translate" values="29.0 24.7;12.0 24.7;11.0 23.2;29.0 24.7" keyTimes="0;0.55;0.62;1" dur="1.25s" begin="-0.00s" repeatCount="indefinite"/><animate attributeName="fill-opacity" values="0.12;0.12;1;1" keyTimes="0;0.55;0.62;1" dur="1.25s" begin="-0.00s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="0.35;0.35;1;1" keyTimes="0;0.55;0.62;1" dur="1.25s" begin="-0.00s" repeatCount="indefinite"/></rect><ellipse cx="30" cy="15.5" rx="2.4" ry="1.6" fill="none" stroke="#0F1253" stroke-width=".7"><animate attributeName="cx" values="30.0;13.0;12.0;30.0" keyTimes="0;0.55;0.62;1" dur="1.25s" begin="-0.00s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="0.45;0.45;0;0" keyTimes="0;0.55;0.62;1" dur="1.25s" begin="-0.00s" repeatCount="indefinite"/></ellipse><line x1="22" y1="-3.7" x2="22" y2="0.7000000000000002" stroke="#0F1253" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="18" cy="0" rx="5.4" ry="8" fill="#EA2088" stroke="#0F1253" stroke-width="1.3"/><line x1="20" y1="-4.2" x2="22" y2="-1.5" stroke="#0F1253" stroke-width="1.3" stroke-linecap="round"/><line x1="20" y1="4.2" x2="25.9" y2="10.6" stroke="#0F1253" stroke-width="1.3" stroke-linecap="round"><animate attributeName="x2" values="25.9;16.5;15.9;25.9" keyTimes="0;0.55;0.62;1" dur="1.25s" begin="-0.00s" repeatCount="indefinite"/><animate attributeName="y2" values="10.6;10.6;9.8;10.6" keyTimes="0;0.55;0.62;1" dur="1.25s" begin="-0.00s" repeatCount="indefinite"/></line><circle cx="19.6" cy="0" r="4.1" fill="#fff" stroke="#0F1253" stroke-width="1.6"/></g></g></svg></div></div>
+<div id="boot"><div class="cte-loader" role="status" aria-label="Loading"><canvas id="bootCv" aria-hidden="true"></canvas></div></div>
 
 <div class="wrap">
   <header>
@@ -409,7 +408,7 @@ body.building:not(.testing) #hud,body.building:not(.testing) #swamp{display:none
         </div>
         <div class="ov" id="ov"><div class="card" id="card"></div></div>
         <div class="home" id="home" hidden>
-          <div class="homever" aria-label="Version">v0.265 · Dec 30, 2026</div>
+          <div class="homever" aria-label="Version">v0.266 · Dec 30, 2026</div>
           <div class="hbox">
             <div class="heb" data-c="home.eyebrow"></div>
             <h2 class="htitle" id="homeTitle"></h2>
@@ -1209,7 +1208,9 @@ function setLevels(routes){
 }
 
 // ---------- state ----------
-const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),stage=document.getElementById('stage');
+// (ctx is let, not const, only so the opening loader can borrow the canoe drawing for its own little canvas: bootCanoe)
+const cv=document.getElementById('cv'),stage=document.getElementById('stage');
+let ctx=cv.getContext('2d');
 let DPR_CAP=2, perfA=16, perfT=0, perfLast=0;   // (see perfWatch)
 let LEVELS=[], L=null, levelIdx=0, trees=[], labels=[], particles=[];
 let BL=0,BR=0;
@@ -16180,6 +16181,43 @@ function start(data){
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(go,250));
   setTimeout(go,2500);
 }
+// The opening loader: your canoe paddling forward up the screen, drawn with exactly the game's canoe code (the
+// same hull, decks, seats, yoke, paddlers and stroke as drawCanoe when you hold paddle forward), on its own small
+// canvas while the water slides past. It runs until the boot screen goes. Reduced motion: one still frame.
+(function bootCanoe(){
+  const c=document.getElementById('bootCv'), boot=document.getElementById('boot'); if(!c||!boot) return;
+  const g=c.getContext('2d'), W=160, H=200, S=2.3, dpr=Math.min(3,window.devicePixelRatio||1);
+  const still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  c.width=W*dpr; c.height=H*dpr;
+  const STREAK=[]; for(let i=0;i<16;i++){ const r=Math.sin(i*91.7)*43758.5, q=r-Math.floor(r); let x=8+((i*47.3)%(W-16)); if(Math.abs(x-W/2)<26) x+=x<W/2?-26:26; STREAK.push([x,q*(H+30),0.7+q*0.6]); }
+  const t0=performance.now();
+  function draw(now){
+    if(boot.classList.contains('done')) return;
+    const t=(now-t0)/1000;
+    g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
+    // the river going past: short current streaks sliding down, fading out at the top and bottom
+    g.lineCap='round'; g.lineWidth=1.4;
+    for(const [x,y0,sp] of STREAK){ const y=((y0+t*70*sp)%(H+30))-15, e=Math.min(1,Math.max(0,Math.min(y,H-y)/40));
+      g.strokeStyle='rgba(15,18,83,'+(0.2*e)+')'; g.beginPath(); g.moveTo(x,y); g.lineTo(x,y+7); g.stroke(); }
+    // the canoe, in the game's world frame (y flipped, as in frameBody), heading straight up the screen
+    g.translate(W/2,H/2+4); g.scale(S,-S); g.rotate(PI/2+Math.sin(t*2.2)*0.025);
+    const keep=ctx; ctx=g;
+    try{
+      hullPath(); ctx.fillStyle='#fff'; ctx.fill(); ctx.strokeStyle=NAVY; ctx.lineWidth=2.2; ctx.stroke();
+      ctx.save(); ctx.scale(0.86,0.7); hullPath(); ctx.restore(); ctx.strokeStyle='rgba(15,18,83,.45)'; ctx.lineWidth=1.1; ctx.stroke();
+      deckPlate(1,PINK,2.2); deckPlate(-1,NAVY,2.2);
+      ctx.strokeStyle=NAVY; ctx.lineWidth=1.3;
+      seatRect(BOWX-2.5,5); seatRect(-Lh*0.6,5);
+      { const yh=hullHalf(0)-1.4; ctx.beginPath(); ctx.moveTo(0,-yh); ctx.lineTo(0,yh); ctx.stroke(); }
+      const u=ph=>still?0.3:((t*1.43+ph)%1+1)%1;
+      canoePaddler(BOWX,1,u(0),true,false,null,t,false,null);
+      canoePaddler(-Lh*0.6+3,-1,u(0.08),true,false,null,t,false,null);
+    }catch(e){ }
+    ctx=keep;
+    if(!still) requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
 if(ONLINE){
   gasCall('getGameData',[],start,()=>start(null),12000);
   setTimeout(()=>start(null),9000);
