@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager (container GTM-TL8G2QNC): counts visits. What it records is set up in Tag Manager. -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TL8G2QNC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../favicon.png">
+<meta name="theme-color" content="#0F1253">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Catch that eddy">
+
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catch that eddy · Ideas &amp; bugs</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Open+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#EA2088;--pinkd:#c91a73;--pinkt:#fdf0f6;--navy:#0F1253;--navyh:#1b1f7a;--ink:#1d1f2b;--muted:#5d6275;--line:#e4e6ee;--soft:#f7f8fa}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:#fff;color:var(--ink);font:15px/1.5 'Open Sans',Arial,sans-serif}
+h1,h2,h3{font-family:Lexend,Arial,sans-serif;margin:0;color:var(--navy)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{margin:0;padding:18px 20px 96px}            /* edge to edge: the cards get the whole window */
+
+.mono{font-family:'JetBrains Mono',monospace}
+/* header */
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.top h1{font-size:1.5rem;font-weight:700}
+.top .sub{color:var(--muted);font-size:.9rem}
+.me{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--muted)}
+.me b{color:var(--ink)}
+.linkbtn{background:none;border:0;padding:0;color:var(--pink);text-decoration:underline;text-underline-offset:2px;font-size:.85rem}
+.preview{background:#fff8e6;border:1px solid #f1dfb0;color:#7a5600;border-radius:10px;padding:8px 12px;font-size:.85rem;margin-bottom:12px}
+/* quick add */
+.add{border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 2px 10px rgba(20,30,60,.05);margin-bottom:16px}
+.addrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;padding:7px 16px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px}
+.seg button.on{background:var(--pink);color:#fff}
+.seg.big button{padding:9px 20px;font-size:1rem}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;font-size:.82rem;font-weight:600;color:var(--muted)}
+.chip.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:0}
+.ttl{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:10px}
+.txt{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;min-height:74px;resize:none;overflow:hidden;line-height:1.45}
+.ttl:focus,.txt:focus,.inp:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px var(--pinkt)}
+.inp{border:1.5px solid var(--line);border-radius:10px;padding:7px 11px}
+.addfoot{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:10px}
+.addfoot .l{display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:1;min-width:240px}
+.where{flex:1;min-width:180px;max-width:360px}
+.hint{color:var(--muted);font-size:.78rem}
+.btn{border:0;border-radius:999px;padding:9px 20px;font-weight:700;background:var(--navy);color:#fff}
+.btn:hover{background:var(--navyh)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.pink{background:var(--pink)}.btn.pink:hover{background:var(--pinkd)}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}.btn.ghost:hover{border-color:var(--navy)}
+.btn.sm{padding:6px 14px;font-size:.85rem}
+.btn.danger{background:#fff;color:#a12d2d;border:1.5px solid #f0c9c9}
+.pic{position:relative;display:inline-block}
+.pic img{height:58px;border-radius:8px;border:1px solid var(--line);display:block}
+.pic button{position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:13px;line-height:22px;padding:0}
+.namebox{display:flex;align-items:center;gap:8px;margin-top:10px;background:var(--pinkt);border-radius:10px;padding:8px 12px;font-size:.9rem}
+.prenote{margin-top:10px;background:var(--pinkt);border-radius:10px;padding:8px 12px;font-size:.88rem}
+.prenote b{color:var(--pinkd)}
+.flash{margin-top:8px;font-size:.88rem;color:#18794e;font-weight:600;min-height:1.3em}
+.flash.err{color:#a12d2d}
+/* messages ("Sent as B-12. Thanks!", or what went wrong) pop up at the bottom of the window, over everything */
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:58;margin:0;min-height:0;background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(15,18,83,.25);max-width:calc(100vw - 32px);text-align:center;animation:sroFade .15s ease}
+.toast.err{background:#a12d2d;color:#fff}.toast:empty{display:none}
+/* the big pink + that opens the new bug / idea box */
+.fab{position:fixed;right:24px;bottom:44px;z-index:30;width:62px;height:62px;border-radius:50%;border:0;background:var(--pink);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 22px rgba(234,32,136,.38),0 2px 6px rgba(15,18,83,.18);transition:transform .15s ease,background .15s ease}
+.fab:hover{background:var(--pinkd);transform:scale(1.06)}.fab:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.fab svg{width:28px;height:28px}
+/* the new bug / idea box, and the little "what's your name" box, as pop-up windows */
+.modal{position:fixed;inset:0;z-index:45;background:rgba(15,18,83,.32);display:flex;align-items:flex-start;justify-content:center;padding:7vh 16px 16px;overflow:auto}
+.modal[hidden]{display:none}
+.mbox{background:#fff;border-radius:16px;width:min(700px,100%);box-shadow:0 24px 60px rgba(15,18,83,.28);animation:sroFade .15s ease}
+.mbox.sm{width:min(420px,100%)}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 4px}
+.mhead h2{font-family:Lexend,Arial,sans-serif;font-size:1.1rem;color:var(--navy);margin:0}
+.mx{width:32px;height:32px;border:0;border-radius:8px;background:none;color:var(--muted);font-size:22px;line-height:1;cursor:pointer}.mx:hover{background:var(--soft);color:var(--ink)}
+.mbox .add{border:0;box-shadow:none;margin:0;padding:8px 18px 18px}
+.mbody{padding:8px 18px 18px}.mbody .inp{width:100%;margin-top:8px}.mbody .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+/* toolbar */
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 12px}
+/* (the grey line and the pink underline are drawn inside the bar, not hanging 2px below it: a tab hanging below
+   made the bar taller than itself, so it showed a little up-and-down scroll bar) */
+.tabs{display:flex;gap:4px;box-shadow:inset 0 -2px 0 var(--line);margin-bottom:12px;overflow-x:auto;overflow-y:hidden}
+.tabs button{border:0;background:none;padding:9px 14px 11px;font-weight:600;color:var(--muted);white-space:nowrap;font-family:Lexend,Arial,sans-serif}
+.tabs button.on{color:var(--navy);box-shadow:inset 0 -3px 0 var(--pink)}
+.search{min-width:180px;flex:1;max-width:320px}
+.sel{border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;background:#fff}
+.tog{display:flex;align-items:center;gap:6px;font-size:.86rem;color:var(--muted)}
+.count{color:var(--muted);font-size:.85rem;margin-left:auto}
+/* cards (board) */
+/* The board scrolls inside its own box (one screen tall) so the column headers can stay pinned at its top.
+   A grid (not flex) so every column grows to the longest one: cards can be dropped below the last card,
+   and each header stays pinned all the way down. */
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(238px,1fr);gap:12px;overflow:auto;max-height:calc(100vh - 16px);padding-bottom:10px;align-items:stretch}
+.board .col{padding-bottom:84px}                        /* (room at the bottom so the last card scrolls clear of the pink +) */
+.col{background:var(--soft);border-radius:12px;padding:10px;min-height:max(120px,60vh)}
+.col.drop{outline:2px dashed var(--pink);outline-offset:-2px}
+.col h3{font-size:.92rem;display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:2;background:var(--soft);margin:-10px -10px 8px;padding:12px 12px 8px;border-radius:12px 12px 0 0;box-shadow:0 6px 6px -6px rgba(20,30,60,.12)}
+.col h3 .n{font-family:'JetBrains Mono',monospace;color:var(--muted);font-weight:400;font-size:.8rem}
+.col h3 .sw{width:10px;height:10px;border-radius:3px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 11px;margin-bottom:8px;cursor:pointer;box-shadow:0 1px 3px rgba(20,30,60,.05)}
+.card:hover{border-color:#c9cce0}
+.card.drag{opacity:.4}
+.card .h{display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--muted);margin-bottom:4px}
+/* Done button on a card (owner only): same show-on-hover rule as the delete button */
+.card .cdone{margin-left:auto;border:1.5px solid #bfe3cf;background:#fff;cursor:pointer;font:700 .72rem 'Open Sans',sans-serif;color:#18794e;border-radius:999px;padding:1px 8px;opacity:0;transition:opacity .15s}
+.card .cdone+.cdel{margin-left:0}
+.card:hover .cdone,.card .cdone:focus-visible{opacity:1}
+.card .cdone:hover{background:#e6f6ed}
+@media (max-width:640px),(pointer:coarse){.card .cdone{opacity:1}}
+#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);background:#0F1253;color:#fff;border-radius:999px;padding:10px 18px;font-size:.9rem;font-weight:600;box-shadow:0 10px 30px rgba(20,30,40,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60}
+#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast button{font:inherit;color:#ff8cc6;background:none;border:0;margin-left:8px;cursor:pointer;text-decoration:underline}
+/* delete button on a card (owner only): shows on hover, always on touch screens; turns red to ask first */
+.card .cdel{margin-left:auto;border:0;background:none;cursor:pointer;font:700 .72rem 'Open Sans',sans-serif;color:#a12d2d;border-radius:999px;padding:2px 6px;opacity:0;transition:opacity .15s}
+.card:hover .cdel,.card .cdel:focus-visible,.card .cdel.sure{opacity:1}
+.card .cdel:hover{background:#fbeaea}
+.card .cdel.sure{background:#a12d2d;color:#fff}
+@media (max-width:640px),(pointer:coarse){.card .cdel{opacity:.75}}
+.card .t{font-weight:700;font-size:.92rem;line-height:1.35;word-break:break-word}
+.card .p{font-size:.84rem;color:var(--muted);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.card .f{display:flex;gap:10px;align-items:center;font-size:.75rem;color:var(--muted);margin-top:7px;flex-wrap:wrap}
+/* "Move to" menu on each card: only on phones and touch screens, where dragging cards is fiddly */
+.card .mv{display:none;align-items:center;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted)}
+.card .mv .sel{flex:1;font:inherit;font-size:.85rem;color:var(--ink,#1d1f2b);padding:6px 10px}
+@media (max-width:640px),(pointer:coarse){.card .mv{display:flex}}
+.idc{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:.74rem;padding:1px 7px;border-radius:6px;background:var(--soft);color:var(--navy)}
+.idc.bug{background:#fde9ef;color:#a3134f}.idc.idea{background:#e9eafc;color:var(--navy)}
+.sev{display:inline-flex;align-items:center;gap:4px}
+.sev i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.empty{color:var(--muted);font-size:.85rem;padding:6px 4px}
+/* list */
+table.list{width:100%;border-collapse:collapse;font-size:.88rem}
+.list th{text-align:left;font-family:Lexend,Arial,sans-serif;font-weight:600;color:var(--navy);font-size:.8rem;padding:8px;border-bottom:2px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+.list th.s::after{content:' ▾';color:var(--pink)}.list th.s.up::after{content:' ▴'}
+.list td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.list tr.r{cursor:pointer}.list tr.r:hover td{background:var(--soft)}
+.list td.tt{font-weight:600;max-width:420px;word-break:break-word}
+.stp{display:inline-block;border-radius:999px;padding:1px 9px;font-size:.76rem;font-weight:600;white-space:nowrap}
+.bulk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--pinkt);border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:.88rem}
+/* the list scrolls in its own box (as tall as the window), so its column headings stay pinned at the top of it */
+.scroll{overflow:auto;max-height:calc(100vh - 16px)}
+.list thead th{position:sticky;top:0;z-index:2;background:#fff;border-bottom:0;box-shadow:inset 0 -2px 0 var(--line)}
+/* copy */
+.copyopts{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.copyopts .chips{gap:5px}
+textarea.out{width:100%;min-height:380px;border:1.5px solid var(--line);border-radius:12px;padding:12px;font:12.5px/1.5 'JetBrains Mono',monospace;resize:vertical;background:var(--soft)}
+.fixbox{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fixbox b{font-family:Lexend,Arial,sans-serif;color:var(--navy);margin-right:4px}
+/* what's new */
+.ver{margin:0 0 18px}
+.ver h3{font-size:1.05rem;margin-bottom:6px}
+.ver li{margin:3px 0}
+/* drawer */
+.shade{position:fixed;inset:0;background:rgba(15,18,83,.25);z-index:40;display:none}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(640px,100%);background:#fff;z-index:41;box-shadow:-8px 0 30px rgba(15,18,83,.18);transform:translateX(105%);transition:transform .22s ease;overflow-y:auto;padding:18px 20px 30px}
+.drawer.on{transform:none}.shade.on{display:block}
+@media (min-width:1100px){.drawer{width:50%}}
+.dx{position:absolute;top:12px;right:12px;width:32px;height:32px;border:0;border-radius:8px;background:none;font-size:22px;color:var(--muted)}
+.dx:hover{background:var(--soft)}
+.dh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-right:40px;font-size:.85rem;color:var(--muted)}
+.dt{font-size:1.25rem;margin:8px 0 6px;word-break:break-word}
+.dbody{white-space:pre-wrap;word-break:break-word;font-size:.95rem}
+.dimg{margin:12px 0}.dimg img{max-width:100%;border-radius:10px;border:1px solid var(--line);cursor:zoom-in}
+.ctx{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:.84rem;background:var(--soft);border-radius:10px;padding:10px 12px;margin:12px 0}
+.ctx dt{color:var(--muted)}.ctx dd{margin:0;word-break:break-word}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.vote.on{background:var(--pink);color:#fff;border-color:var(--pink)}
+.sect{font-family:Lexend,Arial,sans-serif;font-weight:600;color:var(--navy);font-size:.95rem;margin:18px 0 6px}
+.cm{border-left:3px solid var(--line);padding:4px 10px;margin:8px 0;font-size:.9rem}
+.cm.owner{border-left-color:var(--pink)}.cm.works{border-left-color:#18794e}.cm.broken{border-left-color:#a12d2d}
+.cm .by{font-size:.78rem;color:var(--muted)}
+.cm .tx{white-space:pre-wrap;word-break:break-word}
+.own{border:1.5px solid var(--pinkt);background:#fffafd;border-radius:12px;padding:12px;margin-top:18px}
+.own .g{display:grid;grid-template-columns:110px 1fr;gap:8px 10px;align-items:center;font-size:.88rem}
+.own .g label{color:var(--muted)}
+.own input.inp,.own select{width:100%}
+.own textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;min-height:90px}
+/* loader */
+.sro-loader{display:grid;justify-items:center;gap:14px;padding:64px 16px 16px;text-align:center}
+.sro-loader svg{width:132px;height:44px;overflow:hidden}
+.sro-loader .lw{fill:none;stroke:#EA2088;stroke-width:3;stroke-linecap:round;animation:lw 1.6s linear infinite}
+.sro-loader .lw.b{stroke-width:2.4;opacity:.55;animation-duration:2.2s}
+.sro-loader .lw.c{stroke-width:1.8;opacity:.3;animation-duration:2.9s}
+@keyframes lw{to{transform:translateX(-44px)}}
+@media (prefers-reduced-motion:reduce){.sro-loader .lw{animation:none}}
+.cover{position:fixed;inset:0;z-index:50;background:#fff;transition:opacity .45s ease,visibility .45s}
+.cover.done{opacity:0;visibility:hidden}
+/* credit */
+@keyframes sroFade{from{opacity:0}}
+.credit{position:relative;display:flex;justify-content:flex-end;margin-top:22px}
+.credit-link{font:inherit;font-size:.75rem;color:#8a939b;background:none;border:0;padding:2px 0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.credit-link:hover{color:#5d6275}
+.credit-link:focus-visible,.credit-close:focus-visible{outline:2px solid #EA2088;outline-offset:2px}
+.credit-pop{position:absolute;right:0;bottom:calc(100% + 8px);width:min(340px,calc(100vw - 32px));background:#fff;border:1px solid #e4e6ee;border-radius:12px;box-shadow:0 10px 30px rgba(20,30,40,.18);padding:16px 40px 16px 16px;font-size:.9rem;line-height:1.5;color:#1d1f2b;z-index:10;animation:sroFade .15s ease}
+.credit-pop[hidden]{display:none}
+.credit-close{position:absolute;top:8px;right:8px;width:26px;height:26px;border:0;border-radius:6px;background:none;color:#5d6275;font-size:18px;line-height:1;cursor:pointer}
+.credit-close:hover{background:#f7f8fa;color:#1d1f2b}
+.zoom{position:fixed;inset:0;background:rgba(10,12,40,.85);z-index:60;display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.zoom.on{display:flex}.zoom img{max-width:100%;max-height:100%;border-radius:8px}
+@media (max-width:640px){.wrap{padding:12px 10px 92px}.wrap{padding-bottom:8px}.modal{padding:10px 8px}.fab{right:16px;bottom:40px}.top h1{font-size:1.25rem}.board{grid-auto-columns:84vw}.own .g{grid-template-columns:1fr}.hint{display:none}}
+/* One scroll bar: the page itself never scrolls. The heading, tabs and filters stay put at the top, and the area
+   under them (the cards, the list ...) fills the rest of the window and scrolls on its own, so the column headings
+   at the top of it are always in sight. A very short window (a phone on its side) goes back to one long page. */
+@media (min-height:521px){
+  html,body{height:100%;overflow:hidden}
+  .wrap{height:100vh;height:100dvh;box-sizing:border-box;display:flex;flex-direction:column;padding:14px 20px 8px}
+  .wrap>*{flex:none}
+  #view{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column}
+  #view>*{flex:none}
+  #view>.board,#view>.scroll{flex:1 1 auto;min-height:0;max-height:none}
+  .board{grid-template-rows:max-content}                   /* (the columns all as tall as the longest one, so each heading stays pinned all the way down) */
+  .credit{margin-top:6px}
+}
+</style>
+</head>
+<body>
+<div class="cover" id="cover"><div class="sro-loader" role="status" aria-label="Loading">
+  <svg viewBox="0 0 132 44" aria-hidden="true"><path class="lw" d="M-4,12 q11,-8 22,0 t22,0 t22,0 t22,0 t22,0 t22,0 t22,0 t22,0"/><path class="lw b" d="M-4,24 q11,-8 22,0 t22,0 t22,0 t22,0 t22,0 t22,0 t22,0 t22,0"/><path class="lw c" d="M-4,36 q11,-8 22,0 t22,0 t22,0 t22,0 t22,0 t22,0 t22,0 t22,0"/></svg>
+</div></div>
+
+<div class="wrap" id="app">
+  <div class="top">
+    <div><h1>Catch that eddy · Ideas &amp; bugs</h1><div class="sub" id="sub"></div></div>
+    <div><div class="me" id="me"></div><label class="tog" id="digestT" hidden style="justify-content:flex-end;margin-top:4px"><input type="checkbox" id="digest"> Email me new cards once a day</label></div>
+  </div>
+  <div class="preview" id="previewNote" hidden>Preview: this copy isn't running on Apps Script, so cards are only saved in this browser.</div>
+
+  <!-- the new bug / idea box: a pop-up window, opened with the pink + (or N) -->
+  <div class="modal" id="addM" role="dialog" aria-modal="true" aria-labelledby="addH" hidden><div class="mbox">
+  <div class="mhead"><h2 id="addH">Send a bug or an idea</h2><button type="button" class="mx" id="addX" aria-label="Close">&times;</button></div>
+  <div class="add" id="add">
+    <div class="addrow">
+      <div class="seg big" role="radiogroup" aria-label="Bug or idea">
+        <button type="button" data-type="bug" role="radio">🐞 Bug</button>
+        <button type="button" data-type="idea" role="radio">💡 Idea</button>
+      </div>
+      <div class="chips" id="sevChips" aria-label="How bad is it? (optional)"></div>
+    </div>
+    <input class="ttl" id="aTitle" maxlength="120" placeholder="Title (optional: the first line is used if you leave it empty)">
+    <textarea class="txt" id="aText" maxlength="5000" placeholder="What happened, or what would make it better?"></textarea>
+    <div class="prenote" id="preNote" hidden></div>
+    <div class="namebox" id="nameBox" hidden><span>Your name, so we know who sent it:</span><input class="inp" id="nameIn" maxlength="30" placeholder="Name"></div>
+    <div class="addfoot">
+      <div class="l">
+        <input class="inp where" id="aWhere" maxlength="200" placeholder="Where in the game? (optional: map, spot)">
+        <button type="button" class="btn ghost sm" id="picBtn">📷 Add a picture</button>
+        <input type="file" id="picFile" accept="image/*" hidden>
+        <span id="picPrev"></span>
+      </div>
+      <button type="button" class="btn pink" id="send">Send</button>
+    </div>
+    <div class="hint">Enter sends · Shift+Enter for a new line · Ctrl+B bug, Ctrl+I idea · paste a screenshot with Ctrl+V · Esc closes</div>
+  </div>
+  </div></div>
+
+  <div class="tabs" role="tablist" id="tabs">
+    <button type="button" data-v="cards" role="tab">Cards</button>
+    <button type="button" data-v="list" role="tab">List</button>
+    <button type="button" data-v="copy" role="tab">Copy for Claude</button>
+    <button type="button" data-v="new" role="tab">What's new</button>
+  </div>
+  <div class="bar" id="filters">
+    <div class="seg" id="typeF"><button type="button" data-f="all">All</button><button type="button" data-f="bug">🐞 Bugs</button><button type="button" data-f="idea">💡 Ideas</button></div>
+    <input class="inp search" id="q" placeholder="Search" type="search">
+    <select class="sel" id="sort" aria-label="Sort">
+      <option value="new">Newest first</option><option value="old">Oldest first</option><option value="votes">Most votes</option>
+      <option value="sev">Worst first</option><option value="upd">Recently changed</option><option value="id">By ID</option>
+    </select>
+    <label class="tog"><input type="checkbox" id="mine"> Only mine</label>
+    <label class="tog"><input type="checkbox" id="closed"> Show closed</label>
+    <span class="count" id="count"></span>
+  </div>
+  <div id="view"></div>
+
+  <div class="credit">
+    <button type="button" class="credit-link" id="creditLink" aria-haspopup="dialog" aria-expanded="false">How was this made?</button>
+    <div class="credit-pop" id="creditPop" role="dialog" aria-label="How this was made" hidden>
+      <button type="button" class="credit-close" id="creditClose" aria-label="Close">&times;</button>
+      The interactive coding elements were developed using Claude AI. The ideas and bugs on the board are written by the people playing the game.
+    </div>
+  </div>
+</div>
+
+<button type="button" class="fab" id="fab" aria-label="Send a bug or an idea" title="Send a bug or an idea (N)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></button>
+<div class="modal" id="nameM" role="dialog" aria-modal="true" aria-labelledby="nameH" hidden><div class="mbox sm">
+  <div class="mhead"><h2 id="nameH">What's your name?</h2><button type="button" class="mx" id="nameX" aria-label="Close">&times;</button></div>
+  <div class="mbody">So everyone knows who it's from. You only need to do this once.
+    <input class="inp" id="nameM2" maxlength="30" placeholder="Name"><div class="acts"><button type="button" class="btn pink sm" id="nameGo">OK</button></div></div>
+</div></div>
+<div class="flash toast" id="flash" role="status"></div>
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Card" aria-hidden="true"><button type="button" class="dx" id="dx" aria-label="Close">&times;</button><div id="dIn"></div></aside>
+<div class="zoom" id="zoom"><img alt=""></div>
+
+<script>
+// ===================== Catch that eddy · ideas & bugs board =====================
+// Reviewers add bugs and ideas as they play; everyone sees them as cards (by status) or a sortable list, can vote
+// "me too", comment, and check fixes. The owner moves cards along (drag, or the panel on a card), marks groups as
+// fixed in a version, and copies a filtered batch as plain text to hand to Claude. Runs on Apps Script
+// (google.script.run); opened anywhere else it saves to this browser so it can be tried out.
+const GAS=!!(window.google&&google.script&&google.script.run);
+// The copy of the board on GitHub Pages (play.splitrockoutdoors.ca/feedback/) talks to the Apps Script over its web
+// API: the build for the site puts the script's address here. There, everyone is a reviewer: the owner manages cards
+// on the Apps Script copy of the board, where Google can tell it's them.
+const API_URL="https://script.google.com/macros/s/AKfycbwfkVaaL4TjBqni5fOYIS2wehCi-reCDb14188BDREDtO0vsY0tpJq-7HtO5smwYobP/exec";
+const ONLINE=GAS||!!API_URL;
+const ST=[['new','New','#EA2088','#fdf0f6'],['planned','Planned','#0F1253','#e9eafc'],['maybe','Maybe later','#a06200','#fff4e0'],['info','Needs info','#1f6fb2','#e8f3fc'],
+  ['check','Fixed: please check','#18794e','#e6f6ed'],['done','Done','#5d6275','#eff0f4'],['rejected',"Won't do",'#a12d2d','#f9eded'],['dup','Duplicate','#5d6275','#eff0f4']];
+const CLOSED=['done','rejected','dup'];
+const SEV=[['breaking','Game-breaking','#d12c4a'],['annoying','Annoying','#e08a00'],['small','Small','#9aa0b2']];
+const stOf=k=>ST.find(s=>s[0]===k)||ST[0], sevOf=k=>SEV.find(s=>s[0]===k);
+const S={items:[],owner:false,version:'v0.265',digest:false,url:'',view:'cards',type:'bug',sev:'',pic:null,typeF:'all',q:'',sort:'new',mine:false,closed:false,
+  sel:new Set(),open:null,lsort:{k:'id',up:false},copySt:['new','planned'],copyType:'all',copyCm:true,copyCtx:true};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const head=it=>it.title||(String(it.text).split('\n').find(l=>l.trim())||'').trim().slice(0,90)||'(no text)';
+const ago=ms=>{ const s=(Date.now()-ms)/1000; if(s<60) return 'just now'; if(s<3600) return Math.floor(s/60)+' min ago'; if(s<86400) return Math.floor(s/3600)+' h ago'; if(s<86400*30) return Math.floor(s/86400)+' d ago'; return new Date(ms).toLocaleDateString(); };
+const when=ms=>new Date(ms).toLocaleString([], {year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const idNum=id=>parseInt(String(id).slice(2),10)||0;
+const vnum=v=>String(v||'').replace(/[^\d.]/g,'').split('.').map(Number);
+const vcmp=(a,b)=>{ const x=vnum(a), y=vnum(b); for(let i=0;i<Math.max(x.length,y.length);i++){ const d=(x[i]||0)-(y[i]||0); if(d) return d; } return 0; };
+function store(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }
+let NAME=store('cteFbName')||'';
+
+// ---------- talking to the server (or, off Apps Script, a stand-in kept in this browser) ----------
+const API_WRITES=['fbAdd','fbVote','fbComment'];
+function api(fn,args){ const w=API_WRITES.includes(fn);
+  const req=w?fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args})}):fetch(API_URL+'?api='+encodeURIComponent(fn)+'&args='+encodeURIComponent(JSON.stringify(args)));
+  return req.then(r=>r.json()).then(o=>{ if(!o||!o.ok) throw (o&&o.error||'No answer from the server'); return o.r; }); }
+function run(fn,...args){ if(!GAS&&API_URL) return api(fn,args).catch(e=>{ throw (e&&e.message)||String(e); }); return new Promise((ok,bad)=>{ if(GAS){ google.script.run.withSuccessHandler(ok).withFailureHandler(e=>bad(e&&e.message||String(e)))[fn](...args); } else { try{ ok(LOCAL[fn](...args)); }catch(e){ bad(e.message); } } }); }
+const LOCAL={ _all(){ try{ return JSON.parse(localStorage.getItem('cteFbLocal')||'[]'); }catch(e){ return []; } }, _save(a){ localStorage.setItem('cteFbLocal',JSON.stringify(a)); },
+  fbList(){ return {items:this._all(),owner:true,version:S.version,digest:false,url:''}; },
+  fbAdd(it){ const a=this._all(), pre=it.type==='idea'?'I-':'B-', n=a.filter(x=>x.id.startsWith(pre)).reduce((m,x)=>Math.max(m,idNum(x.id)),0)+1, now=Date.now();
+    const o={id:pre+n,type:it.type,status:'new',title:it.title||'',text:it.text||'',sev:it.sev||'',votes:[],from:it.name||'Someone',created:now,updated:now,ver:it.ver||S.version,map:it.mapName||it.map||'',where:it.where||'',device:it.device||'',pic:it.img?'local:'+pre+n:'',fixedIn:'',dupOf:'',comments:[],src:it.src||'board'};
+    if(it.img) localStorage.setItem('cteFbPic:'+o.id,it.img); a.push(o); this._save(a); return o; },
+  _edit(id,f){ const a=this._all(), o=a.find(x=>x.id===id); if(!o) throw new Error('That card is gone.'); f(o); o.updated=Date.now(); this._save(a); return o; },
+  fbVote(id,name){ return this._edit(id,o=>{ const i=o.votes.indexOf(name); i>=0?o.votes.splice(i,1):o.votes.push(name); }); },
+  fbComment(id,name,text,kind){ return this._edit(id,o=>o.comments.push({by:name,at:Date.now(),text,kind:kind||'comment',owner:true})); },
+  fbImage(p){ return localStorage.getItem('cteFbPic:'+String(p).slice(6)); },
+  fbUpdate(id,p){ return this._edit(id,o=>Object.assign(o,p)); },
+  fbBulk(ids,p){ return ids.map(id=>{ try{ return this.fbUpdate(id,p); }catch(e){ return null; } }).filter(Boolean); },
+  fbDelete(id){ this._save(this._all().filter(x=>x.id!==id)); return true; },
+  fbDeleteMany(ids){ const a=this._all(), out=a.filter(x=>ids.includes(x.id)).map(x=>x.id); this._save(a.filter(x=>!ids.includes(x.id))); return out; },
+  fbSetDigest(on){ return !!on; } };
+
+function merge(it){ const i=S.items.findIndex(x=>x.id===it.id); if(i>=0) S.items[i]=it; else S.items.push(it); }
+async function load(quiet){
+  try{ const r=await run('fbList'); S.items=r.items||[]; S.owner=!!r.owner; S.version=r.version||S.version; S.digest=!!r.digest; S.url=r.url||'';
+    $('digestT').hidden=!S.owner; $('digest').checked=S.digest;
+    render(); if(S.open&&!busyTyping()) openCard(S.open,true); }
+  catch(e){ if(!quiet) flash('Could not load the board: '+e,true); }
+  $('cover').classList.add('done'); $('cover').setAttribute('aria-hidden','true');
+}
+function busyTyping(){ const a=document.activeElement; return a&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT')&&$('drawer').contains(a); }
+
+// ---------- quick add ----------
+function setType(t){ S.type=t; document.querySelectorAll('#add [data-type]').forEach(b=>{ b.classList.toggle('on',b.dataset.type===t); b.setAttribute('aria-checked',b.dataset.type===t); });
+  $('sevChips').style.display=t==='bug'?'':'none'; $('aText').placeholder=t==='bug'?'What happened? What were you doing when it did?':'What would make the game better?'; }
+function drawSev(){ $('sevChips').innerHTML=SEV.map(s=>`<button type="button" class="chip${S.sev===s[0]?' on':''}" data-sev="${s[0]}"><span class="dot" style="background:${s[2]}"></span>${s[1]}</button>`).join(''); }
+$('sevChips').onclick=e=>{ const b=e.target.closest('[data-sev]'); if(!b) return; S.sev=S.sev===b.dataset.sev?'':b.dataset.sev; drawSev(); };
+document.querySelectorAll('#add [data-type]').forEach(b=>b.onclick=()=>{ setType(b.dataset.type); $('aText').focus(); });
+function grow(el){ el.style.height='auto'; el.style.height=Math.max(74,el.scrollHeight+2)+'px'; }
+$('aText').addEventListener('input',e=>grow(e.target));
+function keys(e){
+  if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key==='b'||e.key==='B')){ e.preventDefault(); setType('bug'); }
+  else if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key==='i'||e.key==='I')){ e.preventDefault(); setType('idea'); }
+  else if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&(e.target.id==='aText'||e.target.id==='aTitle'||e.target.id==='aWhere'||e.target.id==='nameIn')){ e.preventDefault(); send(); } }
+['aText','aTitle','aWhere','nameIn'].forEach(id=>$(id).addEventListener('keydown',keys));
+function nameUI(){ $('nameBox').hidden=!!NAME; $('me').innerHTML=NAME?`You: <b>${esc(NAME)}</b> <button type="button" class="linkbtn" id="rename">change</button>`:'';
+  const r=$('rename'); if(r) r.onclick=()=>askName(null); }
+// ---- the pop-up windows: the new bug / idea box, and asking for a name before a vote or comment
+function openAdd(){ $('addM').hidden=false; grow($('aText')); setTimeout(()=>$('aText').focus(),0); }
+function closeAdd(){ $('addM').hidden=true; $('fab').focus(); }
+$('fab').onclick=openAdd; $('addX').onclick=closeAdd;
+$('addM').addEventListener('mousedown',e=>{ if(e.target===$('addM')) closeAdd(); });   // (a click on the dimmed page round it closes it)
+let nameNext=null;
+function askName(go){ nameNext=go; $('nameM').hidden=false; $('nameM2').value=''; setTimeout(()=>$('nameM2').focus(),0); }
+function nameDone(){ const n=$('nameM2').value.trim(); if(!n){ $('nameM2').focus(); return; } NAME=n.slice(0,30); store('cteFbName',NAME); nameUI(); $('nameM').hidden=true; const go=nameNext; nameNext=null; if(go) go(); }
+$('nameGo').onclick=nameDone; $('nameX').onclick=()=>{ $('nameM').hidden=true; nameNext=null; };
+$('nameM2').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); nameDone(); } });
+$('nameM').addEventListener('mousedown',e=>{ if(e.target===$('nameM')){ $('nameM').hidden=true; nameNext=null; } });
+// N (when you're not typing somewhere) opens the box too
+document.addEventListener('keydown',e=>{ if((e.key==='n'||e.key==='N')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&$('addM').hidden&&$('nameM').hidden&&!S.open){ const a=document.activeElement; if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.tagName==='SELECT')) return; e.preventDefault(); openAdd(); } });
+function flash(msg,err){ const f=$('flash'); f.textContent=msg; f.classList.toggle('err',!!err); clearTimeout(flash.t); flash.t=setTimeout(()=>{ f.textContent=''; },err?9000:5000); }
+// pictures: pasted, or picked from the device; made smaller before they're sent
+function takePic(file){ if(!file||!/^image\//.test(file.type)) return; const fr=new FileReader(); fr.onload=()=>{ const im=new Image(); im.onload=()=>{
+  const k=Math.min(1,1600/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k);
+  const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height); S.pic=c.toDataURL('image/jpeg',0.85); drawPic(); }; im.src=fr.result; }; fr.readAsDataURL(file); }
+function drawPic(){ $('picPrev').innerHTML=S.pic?`<span class="pic"><img src="${S.pic}" alt="Your picture"><button type="button" id="picX" aria-label="Remove the picture">&times;</button></span>`:''; const x=$('picX'); if(x) x.onclick=()=>{ S.pic=null; drawPic(); }; }
+$('picBtn').onclick=()=>$('picFile').click();
+$('picFile').onchange=e=>{ takePic(e.target.files[0]); e.target.value=''; };
+document.addEventListener('paste',e=>{ if($('drawer').classList.contains('on')) return; const it=[...(e.clipboardData&&e.clipboardData.items||[])].find(i=>i.type.startsWith('image/')); if(it){ e.preventDefault(); if($('addM').hidden) openAdd(); takePic(it.getAsFile()); } });
+async function send(){
+  const text=$('aText').value.trim(), title=$('aTitle').value.trim();
+  if(!text&&!title){ flash('Write something first.',true); $('aText').focus(); return; }
+  if(!NAME){ const n=$('nameIn').value.trim(); if(!n){ flash('Add your name first (just once).',true); $('nameBox').hidden=false; $('nameIn').focus(); return; } NAME=n.slice(0,30); store('cteFbName',NAME); nameUI(); }
+  const b=$('send'); b.disabled=true; b.textContent='Sending…';
+  const pre=S.pre||{};
+  try{ const it=await run('fbAdd',{type:S.type,title,text,sev:S.type==='bug'?S.sev:'',name:NAME,where:$('aWhere').value.trim(),ver:pre.ver||S.version,map:pre.map||'',mapName:pre.mapName||'',device:pre.device||device(),img:S.pic,src:pre.src||'board'});
+    S.pre=null; $('preNote').hidden=true;
+    merge(it); $('aText').value=''; $('aTitle').value=''; $('aWhere').value=''; S.pic=null; S.sev=''; drawPic(); drawSev(); grow($('aText')); render();
+    closeAdd(); flash(`Sent as ${it.id}. Thanks!`); }
+  catch(e){ flash("Couldn't send it: "+e+' Your text is still here, so try again.',true); }
+  b.disabled=false; b.textContent='Send'; }
+$('send').onclick=send;
+function device(){ const u=navigator.userAgent; const os=/iPhone|iPad/.test(u)?'iOS':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Win/.test(u)?'Windows':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'';
+  const br=/Edg\//.test(u)?'Edge':/Firefox\//.test(u)?'Firefox':/Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':''; return [os,br,screen.width+'×'+screen.height].filter(Boolean).join(' · '); }
+
+// ---------- filters and views ----------
+document.querySelectorAll('#tabs [data-v]').forEach(b=>b.onclick=()=>{ S.view=b.dataset.v; render(); });
+document.querySelectorAll('#typeF [data-f]').forEach(b=>b.onclick=()=>{ S.typeF=b.dataset.f; render(); });
+$('q').oninput=e=>{ S.q=e.target.value.toLowerCase(); render(); };
+$('sort').onchange=e=>{ S.sort=e.target.value; render(); };
+$('mine').onchange=e=>{ S.mine=e.target.checked; render(); };
+$('closed').onchange=e=>{ S.closed=e.target.checked; render(); };
+function shown(){ return S.items.filter(it=>(S.typeF==='all'||it.type===S.typeF)&&(!S.mine||it.from.toLowerCase()===NAME.toLowerCase())
+  &&(!S.q||(it.id+' '+it.title+' '+it.text+' '+it.from+' '+it.map+' '+it.where).toLowerCase().includes(S.q))); }
+const sevRank=it=>it.type!=='bug'?4:({breaking:0,annoying:1,small:2}[it.sev]??3);
+function sorted(a){ const f={new:(x,y)=>y.created-x.created,old:(x,y)=>x.created-y.created,votes:(x,y)=>y.votes.length-x.votes.length||y.created-x.created,
+  sev:(x,y)=>sevRank(x)-sevRank(y)||y.votes.length-x.votes.length,upd:(x,y)=>y.updated-x.updated,id:(x,y)=>x.type.localeCompare(y.type)||idNum(x.id)-idNum(y.id)}[S.sort]; return a.slice().sort(f); }
+function render(){
+  document.querySelectorAll('#tabs [data-v]').forEach(b=>{ b.classList.toggle('on',b.dataset.v===S.view); b.setAttribute('aria-selected',b.dataset.v===S.view); });
+  document.querySelectorAll('#typeF [data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===S.typeF));
+  const bugs=S.items.filter(i=>i.type==='bug'&&!CLOSED.includes(i.status)).length, ideas=S.items.filter(i=>i.type==='idea'&&!CLOSED.includes(i.status)).length;
+  $('sub').textContent=`${bugs} open bug${bugs===1?'':'s'} · ${ideas} open idea${ideas===1?'':'s'} · game ${S.version}`+(S.owner?' · you can manage cards':'');
+  $('filters').style.display=S.view==='new'?'none':'';
+  ({cards:viewCards,list:viewList,copy:viewCopy,new:viewNew})[S.view]();
+}
+const idChip=it=>`<span class="idc ${it.type}">${it.id}</span>`;
+const sevTag=it=>{ const s=sevOf(it.sev); return s&&it.type==='bug'?`<span class="sev"><i style="background:${s[2]}"></i>${s[1]}</span>`:''; };
+const stPill=k=>{ const s=stOf(k); return `<span class="stp" style="color:${s[2]};background:${s[3]}">${s[1]}</span>`; };
+function cardHTML(it){ const nc=it.comments.filter(c=>c.kind==='comment').length;
+  return `<div class="card" data-id="${it.id}" draggable="${S.owner}"><div class="h">${idChip(it)}<span>${it.type==='bug'?'🐞':'💡'}</span>${sevTag(it)}${S.owner&&!CLOSED.includes(it.status)?`<button type="button" class="cdone" data-done="${it.id}" title="Mark ${it.id} done" aria-label="Mark ${it.id} done">✓ Done</button>`:''}${S.owner?`<button type="button" class="cdel" data-del="${it.id}" title="Delete ${it.id}" aria-label="Delete ${it.id}">🗑</button>`:''}</div>
+    <div class="t">${esc(head(it))}</div>${it.title&&it.text?`<div class="p">${esc(it.text)}</div>`:''}
+    <div class="f"><span>${esc(it.from)} · ${ago(it.created)}</span>${it.votes.length?`<span title="Me too">▲ ${it.votes.length}</span>`:''}${nc?`<span>💬 ${nc}</span>`:''}${it.pic?'<span>📷</span>':''}${it.fixedIn?`<span>✓ ${esc(it.fixedIn)}</span>`:''}${it.src==='game'?'<span title="Sent from inside the game">🎮</span>':''}</div>${S.owner?`<label class="mv"><span>Move to</span><select class="sel" data-mv="${it.id}" aria-label="Move ${it.id} to another column">${ST.map(s=>`<option value="${s[0]}"${s[0]===it.status?' selected':''}>${s[1]}</option>`).join('')}</select></label>`:''}</div>`; }
+function viewCards(){
+  const list=sorted(shown()), cols=ST.filter(s=>S.closed||!CLOSED.includes(s[0]));
+  $('count').textContent=list.filter(i=>S.closed||!CLOSED.includes(i.status)).length+' shown';
+  // keep the board where it was scrolled to: redrawing it (after a move, a vote, a new card) would jump back to the top
+  const ob=$('view').querySelector('.board'), keep=ob?{t:ob.scrollTop,l:ob.scrollLeft}:null;
+  $('view').innerHTML=`<div class="board">${cols.map(s=>{ const its=list.filter(i=>i.status===s[0]);
+    return `<section class="col" data-st="${s[0]}"><h3><span class="sw" style="background:${s[2]}"></span>${s[1]} <span class="n">${its.length}</span></h3>${its.map(cardHTML).join('')||'<div class="empty">Nothing here.</div>'}</section>`; }).join('')}</div>`;
+  if(keep){ const nb=$('view').querySelector('.board'); nb.scrollTop=keep.t; nb.scrollLeft=keep.l; }
+  $('view').querySelectorAll('.card').forEach(c=>{ c.onclick=()=>openCard(c.dataset.id);
+    if(S.owner){ c.ondragstart=e=>{ e.dataTransfer.setData('text/plain',c.dataset.id); c.classList.add('drag'); }; c.ondragend=()=>c.classList.remove('drag'); } });
+  $('view').querySelectorAll('.mv').forEach(m=>m.onclick=e=>e.stopPropagation());
+  // one tap marks a card Done; the note at the bottom of the screen can undo it
+  $('view').querySelectorAll('button[data-done]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); const id=b.dataset.done, it=S.items.find(x=>x.id===id); if(!it) return;
+    const was=it.status; setStatus(id,'done'); toast(`${id} marked Done.`,()=>setStatus(id,was)); });
+  // delete from the card itself: the first tap asks, the second deletes (it un-asks after a few seconds)
+  $('view').querySelectorAll('button[data-del]').forEach(b=>b.onclick=e=>{ e.stopPropagation();
+    if(!b.classList.contains('sure')){ b.classList.add('sure'); b.textContent='Delete?'; clearTimeout(b.t); b.t=setTimeout(()=>{ b.classList.remove('sure'); b.textContent='🗑'; },4000); return; }
+    delCards([b.dataset.del]); });
+  $('view').querySelectorAll('select[data-mv]').forEach(sel=>sel.onchange=()=>{ const it=S.items.find(x=>x.id===sel.dataset.mv); if(it&&it.status!==sel.value) setStatus(it.id,sel.value); });
+  if(S.owner) $('view').querySelectorAll('.col').forEach(col=>{ col.ondragover=e=>{ e.preventDefault(); col.classList.add('drop'); }; col.ondragleave=e=>{ if(!col.contains(e.relatedTarget)) col.classList.remove('drop'); };
+    col.ondrop=e=>{ e.preventDefault(); col.classList.remove('drop'); const id=e.dataTransfer.getData('text/plain'); const it=S.items.find(x=>x.id===id); if(it&&it.status!==col.dataset.st) setStatus(id,col.dataset.st); }; });
+}
+async function setStatus(id,st){ const it=S.items.find(x=>x.id===id); const patch={status:st}; if(st==='check'&&!it.fixedIn) patch.fixedIn=S.version;
+  const old=Object.assign({},it); Object.assign(it,patch); render();
+  try{ merge(await run('fbUpdate',id,patch)); render(); if(S.open===id) openCard(id,true); } catch(e){ Object.assign(it,old); render(); alertMsg("Couldn't change it: "+e); } }
+function alertMsg(m){ flash(m,true); }
+/* A short note pinned to the bottom of the screen (seen even when scrolled down the board), with an optional Undo */
+function toast(msg,undo){ let t=$('toast'); if(!t){ t=document.createElement('div'); t.id='toast'; t.setAttribute('role','status'); document.body.appendChild(t); }
+  t.innerHTML=esc(msg)+(undo?' <button type="button">Undo</button>':''); t.classList.add('on');
+  if(undo) t.querySelector('button').onclick=()=>{ t.classList.remove('on'); undo(); };
+  clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove('on'),6000); }
+const LCOLS=[['id','ID'],['type','Type'],['title','Title'],['status','Status'],['sev','How bad'],['votes','▲'],['from','From'],['map','Map'],['ver','Version'],['updated','Changed']];
+function viewList(){
+  let list=shown().filter(i=>S.closed||!CLOSED.includes(i.status)); const {k,up}=S.lsort;
+  const val=it=>k==='id'?it.type+String(idNum(it.id)).padStart(5,'0'):k==='title'?head(it).toLowerCase():k==='status'?ST.findIndex(s=>s[0]===it.status):k==='sev'?sevRank(it):k==='votes'?it.votes.length:k==='updated'?it.updated:k==='ver'?vnum(it.ver).map(n=>String(n).padStart(4,'0')).join('.'):String(it[k]||'').toLowerCase();
+  list.sort((a,b)=>{ const x=val(a), y=val(b); return (x<y?-1:x>y?1:0)*(up?1:-1); });
+  $('count').textContent=list.length+' shown';
+  const bulk=S.owner?`<div class="bulk"><b>${S.sel.size} selected</b><select class="sel" id="bSt">${ST.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('')}</select>
+    <input class="inp" id="bVer" placeholder="Fixed in (e.g. ${esc(S.version)})" style="width:170px"><button type="button" class="btn sm" id="bGo"${S.sel.size?'':' disabled'}>Apply to selected</button>
+    <button type="button" class="btn danger sm" id="bDel"${S.sel.size?'':' disabled'}>Delete selected</button><button type="button" class="linkbtn" id="bNone">clear</button></div>`:'';
+  const os=$('view').querySelector('.scroll'), keepY=os?os.scrollTop:0;   // (redrawing the list keeps your place in it)
+  $('view').innerHTML=bulk+`<div class="scroll"><table class="list"><thead><tr>${S.owner?'<th><input type="checkbox" id="selAll" aria-label="Select all"></th>':''}${LCOLS.map(c=>`<th data-k="${c[0]}" class="${k===c[0]?'s'+(up?' up':''):''}">${c[1]}</th>`).join('')}</tr></thead><tbody>
+    ${list.map(it=>`<tr class="r" data-id="${it.id}">${S.owner?`<td><input type="checkbox" class="pick" data-id="${it.id}"${S.sel.has(it.id)?' checked':''} aria-label="Select ${it.id}"></td>`:''}<td>${idChip(it)}</td><td>${it.type==='bug'?'🐞 Bug':'💡 Idea'}</td>
+      <td class="tt">${esc(head(it))}</td><td>${stPill(it.status)}</td><td>${sevTag(it)}</td><td>${it.votes.length||''}</td><td>${esc(it.from)}</td><td>${esc(it.map)}</td><td class="mono">${esc(it.ver)}</td><td>${ago(it.updated)}</td></tr>`).join('')||`<tr><td colspan="11" class="empty">Nothing here.</td></tr>`}
+  </tbody></table></div>`;
+  { const ns=$('view').querySelector('.scroll'); if(ns) ns.scrollTop=keepY; }
+  $('view').querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{ S.lsort=th.dataset.k===S.lsort.k?{k:S.lsort.k,up:!S.lsort.up}:{k:th.dataset.k,up:['title','from','map','sev','status'].includes(th.dataset.k)}; viewList(); });
+  $('view').querySelectorAll('tr.r').forEach(tr=>tr.onclick=e=>{ if(e.target.closest('input')) return; openCard(tr.dataset.id); });
+  if(S.owner){
+    $('view').querySelectorAll('.pick').forEach(c=>c.onchange=()=>{ c.checked?S.sel.add(c.dataset.id):S.sel.delete(c.dataset.id); viewList(); });
+    $('selAll').onchange=e=>{ list.forEach(it=>e.target.checked?S.sel.add(it.id):S.sel.delete(it.id)); viewList(); };
+    $('bSt').onchange=e=>{ if(e.target.value==='check'&&!$('bVer').value) $('bVer').value=S.version; };
+    $('bNone').onclick=()=>{ S.sel.clear(); viewList(); };
+    $('bGo').onclick=()=>bulk([...S.sel],$('bSt').value,$('bVer').value.trim());
+    $('bDel').onclick=()=>{ const b=$('bDel'); if(!b.dataset.sure){ b.dataset.sure=1; b.textContent=`Really delete ${S.sel.size}?`; return; } delCards([...S.sel]); };
+  }
+}
+async function bulkApply(ids,st,ver){ const patch={status:st}; if(ver) patch.fixedIn=ver; else if(st==='check') patch.fixedIn=S.version;
+  try{ const out=await run('fbBulk',ids,patch); out.forEach(merge); S.sel.clear(); render(); flash(`${out.length} card${out.length===1?'':'s'} changed.`); return out; } catch(e){ alertMsg("Couldn't change them: "+e); return []; } }
+const bulk=bulkApply;
+async function delCards(ids){ if(!ids.length) return;
+  try{ const gone=ids.length===1?(await run('fbDelete',ids[0])?ids:[]):await run('fbDeleteMany',ids);
+    S.items=S.items.filter(x=>!gone.includes(x.id)); gone.forEach(id=>S.sel.delete(id)); if(gone.includes(S.open)) closeCard(); render();
+    flash(gone.length===1?gone[0]+' deleted.':`${gone.length} cards deleted.`); } catch(e){ alertMsg("Couldn't delete: "+e); render(); } }
+
+// ---------- copy for Claude ----------
+function copyText(list){
+  const L2=[], stN=S.copySt.map(k=>stOf(k)[1]).join(', ');
+  L2.push(`Catch that eddy: ideas and bugs from the reviewers (${list.length} card${list.length===1?'':'s'}: ${stN||'any status'}; ${S.copyType==='all'?'bugs and ideas':S.copyType+'s'}). Game ${S.version}, copied ${new Date().toLocaleDateString([], {year:'numeric',month:'short',day:'numeric'})}.`);
+  L2.push('Each card starts with its ID in [brackets]; please refer to cards by ID.');
+  for(const it of list){
+    L2.push(''); L2.push('---');
+    const bits=[it.type==='bug'?'BUG':'IDEA']; const s=sevOf(it.sev); if(s&&it.type==='bug') bits.push(s[1]); bits.push(stOf(it.status)[1]); if(it.votes.length) bits.push(`${it.votes.length+1} people (${[it.from].concat(it.votes).join(', ')})`); else bits.push('from '+it.from);
+    if(it.dupOf) bits.push('duplicate of '+it.dupOf); if(it.fixedIn) bits.push('fixed in '+it.fixedIn);
+    L2.push(`[${it.id}] ${bits.join(' · ')}`);
+    if(it.title) L2.push('Title: '+it.title);
+    if(S.copyCtx){ const c=[it.ver&&'game '+it.ver,it.map&&'map: '+it.map,it.where&&'where: '+it.where,it.device&&'device: '+it.device].filter(Boolean); if(c.length) L2.push(c.join(' · ')); }
+    L2.push(String(it.text||'').trim()||'(no text)');
+    if(it.pic) L2.push('(There is a picture on this card on the board.)');
+    const ck=it.comments.filter(c=>c.kind!=='comment'), w=ck.filter(c=>c.kind==='works').length, br=ck.filter(c=>c.kind==='broken').length;
+    if(w||br) L2.push(`Checked after the fix: works for ${w}, still broken for ${br}.`);
+    if(S.copyCm){ const cm=it.comments.filter(c=>c.text); if(cm.length){ L2.push('Comments:'); cm.forEach(c=>L2.push(`  - ${c.by}${c.owner?' (owner)':''}${c.kind==='works'?' [works now]':c.kind==='broken'?' [still broken]':''}: ${c.text.replace(/\n/g,' ')}`)); } }
+  }
+  return L2.join('\n');
+}
+function viewCopy(){
+  const list=sorted(shown().filter(it=>S.copySt.includes(it.status)&&(S.copyType==='all'||it.type===S.copyType)));
+  $('count').textContent=list.length+' in the text';
+  $('view').innerHTML=`<div class="copyopts"><div class="chips" id="cSt">${ST.map(s=>`<button type="button" class="chip${S.copySt.includes(s[0])?' on':''}" data-st="${s[0]}">${s[1]}</button>`).join('')}</div>
+    <div class="seg" id="cTy"><button type="button" data-t="all">All</button><button type="button" data-t="bug">Bugs</button><button type="button" data-t="idea">Ideas</button></div>
+    <label class="tog"><input type="checkbox" id="cCtx"${S.copyCtx?' checked':''}> Version, map and device</label><label class="tog"><input type="checkbox" id="cCm"${S.copyCm?' checked':''}> Comments</label>
+    <button type="button" class="btn pink sm" id="cCopy">Copy all</button></div>
+    <textarea class="out" id="cOut" readonly aria-label="Every card as text"></textarea>
+    <div class="hint">The search, "Only mine" and sort above apply here too. Pictures can't go in text: cards that have one say so.</div>
+    ${S.owner?`<div class="fixbox"><b>After a fix</b><span>Mark these as</span><select class="sel" id="fSt">${ST.map(s=>`<option value="${s[0]}"${s[0]==='check'?' selected':''}>${s[1]}</option>`).join('')}</select>
+      <input class="inp" id="fIds" placeholder="IDs, e.g. B-12, B-15, I-3" style="flex:1;min-width:200px"><span>in version</span><input class="inp" id="fVer" value="${esc(S.version)}" style="width:110px">
+      <button type="button" class="btn sm" id="fGo">Apply</button></div>`:''}`;
+  $('cOut').value=copyText(list);
+  $('view').querySelectorAll('#cSt [data-st]').forEach(b=>b.onclick=()=>{ const k=b.dataset.st; S.copySt=S.copySt.includes(k)?S.copySt.filter(x=>x!==k):S.copySt.concat(k); viewCopy(); });
+  $('view').querySelectorAll('#cTy [data-t]').forEach(b=>{ b.classList.toggle('on',b.dataset.t===S.copyType); b.onclick=()=>{ S.copyType=b.dataset.t; viewCopy(); }; });
+  $('cCtx').onchange=e=>{ S.copyCtx=e.target.checked; viewCopy(); }; $('cCm').onchange=e=>{ S.copyCm=e.target.checked; viewCopy(); };
+  $('cCopy').onclick=async()=>{ const t=$('cOut'); t.select(); let ok=false; try{ await navigator.clipboard.writeText(t.value); ok=true; }catch(e){ try{ ok=document.execCommand('copy'); }catch(e2){} }
+    $('cCopy').textContent=ok?'Copied ✓':'Press Ctrl+C'; setTimeout(()=>{ const b=$('cCopy'); if(b) b.textContent='Copy all'; },2200); };
+  if(S.owner) $('fGo').onclick=async()=>{ const ids=($('fIds').value.toUpperCase().match(/[BI]-\d+/g)||[]); if(!ids.length){ alertMsg('Type the IDs, like B-12, I-3.'); return; }
+    const out=await bulkApply(ids,$('fSt').value,$('fVer').value.trim()); const missing=ids.filter(id=>!out.some(o=>o.id===id)); if(missing.length) alertMsg('Not found: '+missing.join(', ')); else $('fIds').value=''; };
+}
+// ---------- what's new: everything fixed or done, by version ----------
+function viewNew(){
+  const fx=S.items.filter(i=>i.fixedIn&&(i.status==='check'||i.status==='done')), vers=[...new Set(fx.map(i=>i.fixedIn))].sort((a,b)=>vcmp(b,a));
+  $('view').innerHTML=vers.length?vers.map(v=>{ const its=fx.filter(i=>i.fixedIn===v).sort((a,b)=>a.type.localeCompare(b.type)||idNum(a.id)-idNum(b.id));
+    return `<div class="ver"><h3>${esc(v)}</h3><ul>${its.map(i=>`<li>${idChip(i)} ${i.type==='bug'?'Fixed':'Added'}: <a href="#" data-id="${i.id}">${esc(head(i))}</a> ${i.status==='check'?stPill('check'):''}</li>`).join('')}</ul></div>`; }).join('')
+    :'<p class="empty">Nothing fixed yet. Cards marked "Fixed: please check" or "Done" with a version show up here.</p>';
+  $('view').querySelectorAll('a[data-id]').forEach(a=>a.onclick=e=>{ e.preventDefault(); openCard(a.dataset.id); });
+}
+
+// ---------- one card, in the side panel ----------
+function openCard(id,keep){
+  const it=S.items.find(x=>x.id===id); if(!it){ closeCard(); return; } S.open=id;
+  const st=stOf(it.status), mine=NAME&&it.votes.some(v=>v.toLowerCase()===NAME.toLowerCase()), isMine=NAME&&it.from.toLowerCase()===NAME.toLowerCase();
+  const w=it.comments.filter(c=>c.kind==='works').length, br=it.comments.filter(c=>c.kind==='broken').length;
+  $('dIn').innerHTML=`<div class="dh">${idChip(it)}<span>${it.type==='bug'?'🐞 Bug':'💡 Idea'}</span>${stPill(it.status)}${sevTag(it)}${it.dupOf?`<span>Duplicate of <a href="#" data-go="${esc(it.dupOf)}">${esc(it.dupOf)}</a></span>`:''}</div>
+    <h2 class="dt">${esc(head(it))}</h2>
+    <div class="dbody">${esc(it.title?it.text:String(it.text).replace(/^\s*[^\n]*\n?/,''))}</div>
+    ${it.pic?'<div class="dimg" id="dImg"><div class="hint">Loading the picture…</div></div>':''}
+    <dl class="ctx"><dt>From</dt><dd>${esc(it.from)}${it.src==='game'?' (from inside the game)':''}</dd><dt>Sent</dt><dd>${when(it.created)}</dd>
+      ${it.ver?`<dt>Game</dt><dd class="mono">${esc(it.ver)}</dd>`:''}${it.map?`<dt>Map</dt><dd>${esc(it.map)}</dd>`:''}${it.where?`<dt>Where</dt><dd>${esc(it.where)}</dd>`:''}
+      ${it.device?`<dt>Device</dt><dd>${esc(it.device)}</dd>`:''}${it.fixedIn?`<dt>Fixed in</dt><dd class="mono">${esc(it.fixedIn)}</dd>`:''}${it.votes.length?`<dt>Me too</dt><dd>${esc(it.votes.join(', '))}</dd>`:''}</dl>
+    <div class="acts">${isMine?'':`<button type="button" class="btn ghost sm vote${mine?' on':''}" id="dVote">▲ Me too${it.votes.length?' · '+it.votes.length:''}</button>`}
+      ${it.status==='check'?`<button type="button" class="btn ghost sm" id="dWorks">✓ Works now${w?' · '+w:''}</button><button type="button" class="btn ghost sm" id="dBroken">✗ Still broken${br?' · '+br:''}</button>`:''}
+      ${S.url||(!GAS&&API_URL)?`<button type="button" class="btn ghost sm" id="dLink">Copy a link</button>`:''}</div>
+    <div class="sect">Comments</div>
+    <div id="dCm">${it.comments.map(c=>`<div class="cm ${c.owner?'owner':''} ${c.kind}"><div class="by">${esc(c.by)}${c.owner?' · owner':''} · ${ago(c.at)}${c.kind==='works'?' · ✓ works now':c.kind==='broken'?' · ✗ still broken':''}</div>${c.text?`<div class="tx">${esc(c.text)}</div>`:''}</div>`).join('')||'<div class="empty">No comments yet.</div>'}</div>
+    <textarea class="txt" id="dCmT" placeholder="Add a comment (Enter sends)" style="min-height:60px"></textarea>
+    <div style="display:flex;justify-content:flex-end;margin-top:6px"><button type="button" class="btn sm" id="dCmGo">Comment</button></div>
+    ${S.owner?`<div class="own"><div class="sect" style="margin-top:0">Manage this card</div><div class="g">
+      <label for="oSt">Status</label><select class="sel" id="oSt">${ST.map(s=>`<option value="${s[0]}"${s[0]===it.status?' selected':''}>${s[1]}</option>`).join('')}</select>
+      <label for="oTy">Type</label><select class="sel" id="oTy"><option value="bug"${it.type==='bug'?' selected':''}>Bug</option><option value="idea"${it.type==='idea'?' selected':''}>Idea</option></select>
+      <label for="oSev">How bad</label><select class="sel" id="oSev"><option value="">(not set)</option>${SEV.map(s=>`<option value="${s[0]}"${s[0]===it.sev?' selected':''}>${s[1]}</option>`).join('')}</select>
+      <label for="oFix">Fixed in</label><input class="inp" id="oFix" value="${esc(it.fixedIn)}" placeholder="${esc(S.version)}">
+      <label for="oDup">Duplicate of</label><input class="inp" id="oDup" value="${esc(it.dupOf)}" placeholder="e.g. B-4">
+      <label for="oTi">Title</label><input class="inp" id="oTi" value="${esc(it.title)}" placeholder="(first line is used)">
+      <label for="oTx">Text</label><textarea id="oTx">${esc(it.text)}</textarea></div>
+      <div class="acts" style="justify-content:space-between"><button type="button" class="btn sm" id="oSave">Save changes</button><button type="button" class="btn danger sm" id="oDel">Delete</button></div></div>`:''}`;
+  $('drawer').classList.add('on'); $('shade').classList.add('on'); $('drawer').setAttribute('aria-hidden','false');
+  if(!keep) $('drawer').scrollTop=0;
+  if(it.pic) run('fbImage',it.pic).then(u=>{ const d=$('dImg'); if(d&&S.open===id) d.innerHTML=u?`<img src="${u}" alt="Picture sent with ${it.id}">`:'<div class="hint">The picture is missing.</div>'; const im=d&&d.querySelector('img'); if(im) im.onclick=()=>{ $('zoom').querySelector('img').src=u; $('zoom').classList.add('on'); }; }).catch(()=>{ const d=$('dImg'); if(d) d.innerHTML='<div class="hint">Couldn\'t load the picture.</div>'; });
+  const need=go=>{ if(NAME) return go(); askName(go); };
+  const act=async(p)=>{ try{ merge(await p); render(); openCard(id,true); }catch(e){ alertMsg(String(e)); } };
+  const v=$('dVote'); if(v) v.onclick=()=>need(()=>act(run('fbVote',id,NAME)));
+  const wk=$('dWorks'); if(wk) wk.onclick=()=>need(()=>act(run('fbComment',id,NAME,$('dCmT').value,'works')));
+  const bk=$('dBroken'); if(bk) bk.onclick=()=>need(()=>act(run('fbComment',id,NAME,$('dCmT').value,'broken')));
+  const lk=$('dLink'); if(lk) lk.onclick=async()=>{ const u=(!GAS&&API_URL)?location.origin+location.pathname+'?card='+id:S.url+'?page=feedback&card='+id; try{ await navigator.clipboard.writeText(u); lk.textContent='Link copied ✓'; }catch(e){ prompt('Copy this link:',u); } };
+  const cm=()=>{ const t=$('dCmT').value.trim(); if(!t) return; need(()=>act(run('fbComment',id,NAME,t,'comment'))); };
+  $('dCmGo').onclick=cm; $('dCmT').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){ e.preventDefault(); cm(); } });
+  $('dIn').querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{ e.preventDefault(); openCard(a.dataset.go); });
+  if(S.owner){
+    $('oSt').onchange=e=>{ if(e.target.value==='check'&&!$('oFix').value) $('oFix').value=S.version; };
+    $('oSave').onclick=()=>act(run('fbUpdate',id,{status:$('oSt').value,type:$('oTy').value,sev:$('oSev').value,fixedIn:$('oFix').value.trim(),dupOf:$('oDup').value.trim(),title:$('oTi').value,text:$('oTx').value}));
+    const del=$('oDel'); del.onclick=async()=>{ if(!del.dataset.sure){ del.dataset.sure=1; del.textContent='Really delete '+id+'?'; return; }
+      delCards([id]); };
+  }
+}
+function closeCard(){ S.open=null; $('drawer').classList.remove('on'); $('shade').classList.remove('on'); $('drawer').setAttribute('aria-hidden','true'); }
+$('dx').onclick=closeCard; $('shade').onclick=closeCard;
+$('zoom').onclick=()=>$('zoom').classList.remove('on');
+document.addEventListener('keydown',e=>{ if(e.key!=='Escape') return; if(!$('nameM').hidden){ $('nameM').hidden=true; nameNext=null; } else if(!$('addM').hidden) closeAdd(); else if($('zoom').classList.contains('on')) $('zoom').classList.remove('on'); else if(!$('creditPop').hidden) return; else if(S.open) closeCard(); });
+
+$('digest').onchange=async e=>{ try{ S.digest=await run('fbSetDigest',e.target.checked); e.target.checked=S.digest; flash(S.digest?'You\'ll get one email a day when there\'s something new.':'Daily email off.'); }catch(err){ e.target.checked=S.digest; alertMsg("Couldn't change it: "+err); } };
+// ---------- credit pop-up ----------
+(function(){ const link=$('creditLink'), pop=$('creditPop'), close=$('creditClose');
+  const open=()=>{ pop.hidden=false; link.setAttribute('aria-expanded','true'); close.focus(); };
+  const shut=()=>{ if(pop.hidden) return; pop.hidden=true; link.setAttribute('aria-expanded','false'); link.focus(); };
+  link.addEventListener('click',e=>{ e.stopPropagation(); pop.hidden?open():shut(); }); close.addEventListener('click',shut);
+  document.addEventListener('click',e=>{ if(!pop.hidden&&!pop.contains(e.target)) shut(); });
+  document.addEventListener('keydown',e=>{ if(!pop.hidden&&e.key==='Escape') shut(); });
+  window.sroCreditOpen=()=>!pop.hidden; })();
+
+// ---------- start ----------
+setType(store('cteFbType')||'bug'); drawSev(); nameUI(); grow($('aText'));
+document.querySelectorAll('#add [data-type]').forEach(b=>b.addEventListener('click',()=>store('cteFbType',S.type)));
+if(!ONLINE) $('previewNote').hidden=false;
+load();
+setInterval(()=>{ if(document.visibilityState==='visible'&&!busyTyping()) load(true); },30000);   // new cards from the others show up by themselves
+// arriving from a copy of the game that can't send by itself (the Claude preview): its box is packed into the link
+function prefill(p){ if(!p||!(p.text||p.title)) return;
+  setType(p.type==='idea'?'idea':'bug'); S.sev=['breaking','annoying','small'].includes(p.sev)?p.sev:''; drawSev();
+  $('aTitle').value=p.title||''; $('aText').value=p.text||''; $('aWhere').value=p.where||''; grow($('aText'));
+  if(p.name&&!NAME){ NAME=String(p.name).slice(0,30); store('cteFbName',NAME); nameUI(); }
+  S.pre={ver:p.ver||'',map:p.map||'',mapName:p.mapName||'',device:p.device||'',src:p.src==='preview'?'game':'board'};
+  $('preNote').innerHTML=`<b>From the game</b> (${esc([p.ver,p.mapName||p.map,p.where].filter(Boolean).join(' · '))}). Check it over, add a screenshot if you like (Ctrl+V), and press Enter to send.`; $('preNote').hidden=false;
+  openAdd(); }
+if(GAS&&google.script.url) google.script.url.getLocation(loc=>prefill(loc&&loc.parameter));
+else { try{ const p={}; new URLSearchParams(location.search).forEach((v,k)=>p[k]=v); prefill(p); }catch(e){} }
+const openFromLink=c=>{ if(c){ const t=setInterval(()=>{ if(S.items.length){ clearInterval(t); openCard(String(c).toUpperCase()); } },300); setTimeout(()=>clearInterval(t),15000); } };
+if(!GAS){ try{ openFromLink(new URLSearchParams(location.search).get('card')); }catch(e){} }
+if(GAS&&google.script.url) google.script.url.getLocation(loc=>{ const c=loc&&loc.parameter&&loc.parameter.card; if(c){ const t=setInterval(()=>{ if(S.items.length){ clearInterval(t); openCard(String(c).toUpperCase()); } },300); setTimeout(()=>clearInterval(t),15000); } });
+</script>
+</body>
+</html>
